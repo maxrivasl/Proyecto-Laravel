@@ -23,7 +23,7 @@ class ProyectosController extends Controller
      */
     public function create()
     {
-        //
+        return view("projects/new");
     }
 
     /**
@@ -31,7 +31,9 @@ class ProyectosController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        Proyectos::create($request->all());
+        return redirect('projects/')
+            ->with('success', 'Proyecto creado satisfactoriamente.');
     }
 
     /**
