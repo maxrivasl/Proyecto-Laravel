@@ -42,7 +42,11 @@
                             <td>{{$proyecto->nombre}}</td>
                             <td>{{$proyecto->descripcion}}</td>
                             <td>{{$proyecto->created_at}}</td>
-                            </tr>
+                            <td>
+                                <a href="{{ route('projects.edit', $proyecto->id) }}" class="btn btn-warning btn-sm">Editar</a>
+                                <a href="{{ route('projects.destroy', $proyecto->id) }}" class="btn btn-danger btn-sm">Eliminar</a>
+                            </td>
+                        </tr>
                         @endforeach
                     </tbody>
                 </table>

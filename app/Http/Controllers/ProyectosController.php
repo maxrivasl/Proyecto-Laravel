@@ -31,6 +31,11 @@ class ProyectosController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'nombre' => 'required|max:255',
+            'descripcion' => 'required'
+        ]);
+        
         Proyectos::create($request->all());
         return redirect('projects/')
             ->with('success', 'Proyecto creado satisfactoriamente.');
@@ -47,24 +52,41 @@ class ProyectosController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Proyectos $proyectos)
+    public function edit($id)
     {
-        //
+        $proyecto=Proyectos::find($id);
+        return view("projects/update",compact('proyecto'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Proyectos $proyectos)
+    public function update(Request $request, $id)
     {
-        //
+        $request->validate([
+            'nombre'=>'required|max:255',
+            'descripcion'=>'required'
+        ]);
+        $proyecto=Proyectos::findOrfail($id);
+        $proyecto->update($request->all());
+        return redirect('projects/')
+            ->with('success', 'Proyecto actualizado satisfactoriamente.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Proyectos $proyectos)
+    public function destroy($id)
     {
-        //
+        $proyecto = Proyectos::findOrFail($id);
+        $proyecto->delete();
+        return redirect()->route('projects.index')
+            ->with('success', 'Proyecto eliminado satisfactoriamente.');
+    }
+
+    public function showDelete($id)
+    {
+        $proyecto = Proyectos::findOrFail($id);
+        return view('projects/delete', compact('proyecto'));
     }
 }
